@@ -2,7 +2,7 @@
 
 *[English](README.md)*
 
-> 最接近 AI agent 内在驱动力的工程实现。
+> AI agent 能否拥有内在驱动力？一个持续进行中的实验。
 
 ## 背景
 

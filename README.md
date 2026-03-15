@@ -2,7 +2,7 @@
 
 *[中文版](README.zh.md)*
 
-> The closest thing to intrinsic motivation for AI agents.
+> Can AI agents have intrinsic motivation? An ongoing experiment.
 
 ## Background
 
