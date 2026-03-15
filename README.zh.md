@@ -1,6 +1,6 @@
-# agent-drive
+# agent-intrinsic-drive
 
-> 为任何 AI agent 添加主动性层——持久状态、自主目标层级、结构化评估和基于规则的决策循环。
+> 最接近 AI agent 内在驱动力的工程实现。
 
 ## 背景
 

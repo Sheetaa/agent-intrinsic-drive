@@ -1,6 +1,6 @@
-# agent-drive
+# agent-intrinsic-drive
 
-> Give any AI agent a proactive drive layer — persistent state, autonomous goal hierarchy, structured evaluation, and rule-based decision loops.
+> The closest thing to intrinsic motivation for AI agents.
 
 ## Background
 
