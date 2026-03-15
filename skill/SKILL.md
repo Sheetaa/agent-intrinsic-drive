@@ -1,5 +1,5 @@
 ---
-name: agent-drive
+name: agent-intrinsic-drive
 description: >
   Give any agent a proactive drive layer: persistent internal state,
   autonomous goal hierarchy, structured evaluation, and rule-based
@@ -7,7 +7,7 @@ description: >
   like goal-oriented entities with their own decision chains.
 ---
 
-# agent-drive
+# agent-intrinsic-drive
 
 ## What This Skill Does
 
@@ -39,7 +39,7 @@ Adjust thresholds to fit your agent's context.
 
 ### 3. Add to HEARTBEAT.md
 ```markdown
-## agent-drive checks
+## agent-intrinsic-drive checks
 Follow protocols/heartbeat.md
 ```
 
