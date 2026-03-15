@@ -1,5 +1,7 @@
 # agent-intrinsic-drive
 
+*[中文版](README.zh.md)*
+
 > The closest thing to intrinsic motivation for AI agents.
 
 ## Background

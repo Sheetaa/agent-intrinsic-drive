@@ -1,5 +1,7 @@
 # agent-intrinsic-drive
 
+*[English](README.md)*
+
 > 最接近 AI agent 内在驱动力的工程实现。
 
 ## 背景
