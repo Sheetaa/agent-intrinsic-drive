@@ -1,0 +1,62 @@
+# agent-drive state file
+# Fill in agentId and rootGoal. All other fields are managed by the agent.
+
+version: "1.0"
+agentId: ""
+rootGoal: ""        # Human-set. Never modified by agent.
+
+lastActive: ""      # ISO timestamp of last session
+sessionCount: 0
+
+# --- Goal Hierarchy (agent-derived, updated monthly) ---
+goalHierarchy:
+  longTerm:
+    goal: ""
+    reasoning: ""
+    updatedAt: ""
+  midTerm:
+    goal: ""
+    reasoning: ""
+    updatedAt: ""
+  shortTerm:
+    goal: ""
+    reasoning: ""
+    updatedAt: ""
+
+# --- Scores ---
+scores:
+  recent: []             # Last N behavior scores from evaluator
+  userRating: null       # Latest weekly user rating (1-5)
+  behaviorRating: null   # Latest evaluator behavior rating (1-5)
+
+# --- Streaks ---
+streak:
+  active: 0              # Consecutive healthy sessions
+  lowScore: 0            # Consecutive low-score sessions
+
+currentFocus: ""         # Current most important thing (updated each session)
+
+# --- Pending Actions (executed by next heartbeat) ---
+pendingActions: []
+# Example:
+# - type: proactive_message
+#   scheduledFor: "2026-03-16T09:00:00"
+#   content: "..."
+#   riskLevel: L1
+
+# --- Environment State ---
+environment:
+  userActiveLevel: ""    # inferred: high/medium/low
+  userMood: ""           # inferred (mark as inferred)
+  lastKnownContext: ""   # user-provided context
+
+# --- Anchors (never compressed, reviewed monthly) ---
+anchors: []
+# Example:
+# - date: "2026-03-01"
+#   observation: "..."
+#   derived: "..."
+#   still_valid: true
+
+# Agent-specific extensions (not read by agent-drive)
+custom: {}

@@ -1,0 +1,42 @@
+# agent-drive rules file
+# Adjust thresholds to fit your agent. Do not change trigger action names.
+
+thresholds:
+  inactiveHours: 48           # Hours without interaction before proactive message
+  lowScoreValue: 3            # Score below this = low score
+  lowScoreStreak: 3           # Consecutive low scores before strategy switch
+  userRatingMin: 3            # User rating below this = unsatisfied
+  userRatingStreakFail: 2     # Consecutive unsatisfied weeks before report
+  goalStagnationDays: 30      # Days without visible goal progress before replan
+
+triggers:
+  onInactive:
+    action: proactive_message
+    template: default_checkin
+  onLowScoreStreak:
+    action: switch_strategy
+    notify: true
+  onUserRatingFail:
+    action: generate_report
+    notify: true
+  onGoalStagnation:
+    action: replan
+    notify: true
+
+evaluation:
+  behaviorCheckFrequency: every_5_sessions
+  userRatingFrequency: weekly
+  goalRederivationFrequency: monthly
+
+# Risk level classification for autonomous proposals
+# Agents self-label; evaluator audits periodically
+riskLevels:
+  L1:
+    description: "Internal state only + fully reversible"
+    handling: "execute_immediately"
+  L2:
+    description: "Affects user experience OR partially reversible"
+    handling: "notify_user_before_execute"
+  L3:
+    description: "Affects external systems OR irreversible"
+    handling: "require_human_approval"
