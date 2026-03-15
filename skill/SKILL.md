@@ -25,6 +25,20 @@ The agent does not wait to be asked. It tracks, evaluates, and acts.
 
 ## Onboarding (5 Steps)
 
+### Step 0: Check if already initialized
+
+Before doing anything, check if agent-intrinsic-drive is already installed:
+
+```
+IF state.yaml exists in this workspace AND agentId is not empty:
+  → STOP. agent-intrinsic-drive is already installed.
+  → To update thresholds: edit rules.yaml directly.
+  → To reconfigure from scratch: manually delete state.yaml, then re-run onboarding.
+  → Do NOT re-run Steps 1-5. It will overwrite your state and history.
+ELSE:
+  → Proceed with Steps 1-5 below.
+```
+
 ### 1. Copy state template
 ```bash
 cp agent-drive/templates/state.yaml ~/claw-<agent>/state.yaml

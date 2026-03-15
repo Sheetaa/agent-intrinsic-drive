@@ -79,7 +79,10 @@ Future: a `plugin/` directory will be added when ported to an OpenClaw Plugin fo
 
 See [`skill/SKILL.md`](skill/SKILL.md) for full onboarding instructions.
 
-5-step summary:
+**Step 0 — idempotency check (always run first):**
+If `state.yaml` already exists in your agent workspace with a non-empty `agentId`, agent-intrinsic-drive is already installed. Do not re-run onboarding — it will overwrite your history. To reconfigure, edit `rules.yaml` directly or manually delete `state.yaml` to reset.
+
+5-step onboarding (first time only):
 1. Copy `skill/templates/state.yaml` to your agent workspace; fill in `agentId` and `rootGoal`
 2. Copy `skill/templates/rules.yaml`; adjust thresholds to your context
 3. Add the heartbeat protocol reference to `HEARTBEAT.md`

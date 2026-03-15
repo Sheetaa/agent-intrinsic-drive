@@ -79,7 +79,10 @@ agent-intrinsic-drive/
 
 完整接入说明见 [`skill/SKILL.md`](skill/SKILL.md)。
 
-5 步摘要：
+**第 0 步 — 判重检查（每次调用前必须执行）：**
+如果 agent 工作区中已存在 `state.yaml` 且 `agentId` 非空，说明 agent-intrinsic-drive 已安装。不要重新执行接入流程——这会覆盖你的历史数据。如需重新配置，直接编辑 `rules.yaml`；如需完全重置，手动删除 `state.yaml` 后再执行接入。
+
+5 步接入（仅首次）：
 1. 复制 `skill/templates/state.yaml` 到 agent 工作区，填写 `agentId` 和 `rootGoal`
 2. 复制 `skill/templates/rules.yaml`，按需调整阈值
 3. 在 `HEARTBEAT.md` 中加入 heartbeat 协议引用
