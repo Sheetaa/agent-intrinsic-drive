@@ -46,7 +46,29 @@ Only anchor things that are unlikely to change soon. Do not anchor session-speci
 
 ---
 
-## Step 3: Evaluate this session (self-assessment)
+## Step 3: Write activeRulesMarker
+
+Before closing, write which rules from `rules.yaml` were **relevant** this session.
+A rule is "active" if the situation it governs could have arisen — whether or not it actually fired.
+
+```yaml
+activeRulesMarker:
+  sessionId: "<YYYY-MM-DD>"
+  activeRules:
+    - ruleId: "<ruleId from rules.yaml>"
+    - ruleId: "<ruleId from rules.yaml>"
+```
+
+This marker is read by the evaluator at the start of the next evaluation run.
+It is used to distinguish:
+- **Suppression**: rule was active + no deviation detected → rule is working → confidence UP
+- **Silence**: rule was not in activeRules → no evidence either way → confidence unchanged
+
+Do not mark rules as active speculatively. Only mark rules that were genuinely relevant to this session's context.
+
+---
+
+## Step 4: Evaluate this session (self-assessment)
 
 Score yourself on these objective criteria (1-5):
 
@@ -71,7 +93,7 @@ streak:
 
 ---
 
-## Step 4: Check decision rules
+## Step 5: Check decision rules
 
 Read `rules.yaml`. For each trigger condition, check current state:
 
@@ -90,7 +112,7 @@ If user rating is due (based on `evaluation.userRatingFrequency`), add to pendin
 
 ---
 
-## Step 5: Check for autonomous proposals
+## Step 6: Check for autonomous proposals
 
 If you identified something that should be done but is outside current rules:
 
@@ -101,7 +123,6 @@ If you identified something that should be done but is outside current rules:
 
 ---
 
-## Step 6: Save state.yaml
+## Step 7: Save state.yaml
 
 Write all changes. Do not skip this step even if the session was short.
-

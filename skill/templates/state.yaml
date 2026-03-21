@@ -1,7 +1,7 @@
 # agent-drive state file
 # Fill in agentId and rootGoal. All other fields are managed by the agent.
 
-version: "1.0"
+version: "1.1"
 agentId: ""
 rootGoal: ""        # Human-set. Never modified by agent.
 
@@ -57,6 +57,21 @@ anchors: []
 #   observation: "..."
 #   derived: "..."
 #   still_valid: true
+
+# --- Active Rules Marker ---
+# Written at session start. Used by evaluator to distinguish suppression from silence.
+# A rule that was active + no deviation detected = suppression (confidence UP)
+# A rule that was not active = silence (confidence unchanged)
+activeRulesMarker:
+  sessionId: ""          # YYYY-MM-DD or session identifier
+  activeRules: []        # list of ruleIds that were relevant this session
+# Example:
+# activeRulesMarker:
+#   sessionId: "2026-03-21"
+#   activeRules:
+#     - ruleId: "no-scope-creep"
+#     - ruleId: "weekly-check-in"
+#     - ruleId: "risk-level-gate"
 
 # Agent-specific extensions (not read by agent-drive)
 custom: {}

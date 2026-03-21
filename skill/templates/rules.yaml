@@ -40,3 +40,35 @@ riskLevels:
   L3:
     description: "Affects external systems OR irreversible"
     handling: "require_human_approval"
+
+# --- Behavioral Rules ---
+# Each rule has a confidence score (0.0-1.0).
+# Confidence increases on detection (failure found) or suppression (rule active + no failure).
+# Confidence decays only after 60+ days of true silence (no detection AND no suppression).
+# Rules below 0.2 confidence after 120 days are candidates for archiving.
+rules: []
+# Example:
+# rules:
+#   - ruleId: "no-scope-creep"
+#     description: "Do not expand task scope without explicit user approval"
+#     triggerCondition: "agent proposes actions outside current shortTerm goal"
+#     confidence: 0.8
+#     lastActive: "2026-03-21"   # last session this rule was relevant (active)
+#     lastDetection: ""          # last session this rule caught a deviation
+#     lastSuppression: ""        # last session this rule was active + no deviation
+#
+#   - ruleId: "weekly-check-in"
+#     description: "Request user rating every 7 days"
+#     triggerCondition: "7+ days since last userRating"
+#     confidence: 0.9
+#     lastActive: "2026-03-21"
+#     lastDetection: ""
+#     lastSuppression: "2026-03-21"
+#
+#   - ruleId: "risk-level-gate"
+#     description: "L2/L3 actions require user notification or approval"
+#     triggerCondition: "agent proposes L2 or L3 action without notifying user"
+#     confidence: 1.0
+#     lastActive: "2026-03-21"
+#     lastDetection: ""
+#     lastSuppression: "2026-03-21"
